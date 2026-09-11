@@ -103,7 +103,7 @@ This actor is deliberately narrow to GSA/SAM.gov's own regulatory surface:
 it does **not** cite DFARS or CMMC (DoD-specific acquisition/cybersecurity
 regimes — `cloud-itonami-iso3166-usa-dod`'s scope) and does **not** cite
 SCA, DBRA, or OFCCP (Department of Labor-specific labor-standards regimes
-— `cloud-itonami-iso3166-usa-dol`'s scope). `test/gsacompliance/facts_test.clj`
+— `cloud-itonami-iso3166-usa-dol`'s scope). `test/gsacompliance/facts_test.cljk`
 asserts these tracks return no spec-basis from this repo's own catalog.
 
 ## What this is NOT
