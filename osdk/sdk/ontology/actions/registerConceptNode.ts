@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace advanceCompliancePhase {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,47 +59,35 @@ export namespace advanceCompliancePhase {
       nullable: false;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    phaseDescription: {
-      displayName: 'PhaseDescription';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    phaseId: {
-      displayName: 'PhaseId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    phaseName: {
-      displayName: 'PhaseName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    phaseOrder: {
-      displayName: 'PhaseOrder';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    registrationId: {
-      displayName: 'RegistrationId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,10 +104,16 @@ export namespace advanceCompliancePhase {
   };
 
   /**
-   * Mark a compliance phase as completed and transition to the next phase in the workflow.
+   * Deterministically register a ISO3166-USA-GSA concept node from the official codebook.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,19 +123,15 @@ export namespace advanceCompliancePhase {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted: ActionParam.PrimitiveType<'boolean'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly phaseDescription?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseOrder: ActionParam.PrimitiveType<'integer'>;
-
-    readonly registrationId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace advanceCompliancePhase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a compliance phase as completed and transition to the next phase in the workflow.
+     * Deterministically register a ISO3166-USA-GSA concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: advanceCompliancePhase.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<advanceCompliancePhase.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a compliance phase as completed and transition to the next phase in the workflow.
+ * Deterministically register a ISO3166-USA-GSA concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCompleted
- * @param {ActionParam.PrimitiveType<"string">} [phaseDescription]
- * @param {ActionParam.PrimitiveType<"string">} phaseId
- * @param {ActionParam.PrimitiveType<"string">} phaseName
- * @param {ActionParam.PrimitiveType<"integer">} phaseOrder
- * @param {ActionParam.PrimitiveType<"string">} [registrationId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface advanceCompliancePhase extends ActionDefinition<advanceCompliancePhase.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'advanceCompliancePhase';
-    description: 'Mark a compliance phase as completed and transition to the next phase in the workflow.';
-    displayName: 'Advance Compliance Phase';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-USA-GSA concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CompliancePhase: {
+      Iso3166UsaGsaConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: advanceCompliancePhase.ParamsDefinition;
-    rid: 'ri.action.advance-compliance-phase';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'advance-compliance-phase';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: advanceCompliancePhase.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'advanceCompliancePhase';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'advance-compliance-phase';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const advanceCompliancePhase: advanceCompliancePhase = {
-  apiName: 'advanceCompliancePhase',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'advance-compliance-phase',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
