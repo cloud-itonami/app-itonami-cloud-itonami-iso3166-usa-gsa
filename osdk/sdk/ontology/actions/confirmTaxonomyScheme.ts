@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitMasOffer {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +40,6 @@ export namespace submitMasOffer {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,47 +53,35 @@ export namespace submitMasOffer {
       nullable: false;
       type: 'string';
     };
-    numberOfLineItems: {
-      displayName: 'NumberOfLineItems';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    offerId: {
-      displayName: 'OfferId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    offerStatus: {
-      displayName: 'OfferStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    offerTitle: {
-      displayName: 'OfferTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    scheduleType: {
-      displayName: 'ScheduleType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    submissionDate: {
-      displayName: 'SubmissionDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    totalOfferValueUsd: {
-      displayName: 'TotalOfferValueUsd';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +98,32 @@ export namespace submitMasOffer {
   };
 
   /**
-   * Submit a GSA Multiple Award Schedule offer with line items and pricing for review.
+   * Confirm ISO3166-USA-GSA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly numberOfLineItems?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly offerId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly offerStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly offerTitle: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly scheduleType: ActionParam.PrimitiveType<'string'>;
-
-    readonly submissionDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly totalOfferValueUsd?: ActionParam.PrimitiveType<'double'> | null;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace submitMasOffer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a GSA Multiple Award Schedule offer with line items and pricing for review.
+     * Confirm ISO3166-USA-GSA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitMasOffer.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitMasOffer.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submit a GSA Multiple Award Schedule offer with line items and pricing for review.
+ * Confirm ISO3166-USA-GSA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [numberOfLineItems]
- * @param {ActionParam.PrimitiveType<"string">} offerId
- * @param {ActionParam.PrimitiveType<"string">} [offerStatus]
- * @param {ActionParam.PrimitiveType<"string">} offerTitle
- * @param {ActionParam.PrimitiveType<"string">} scheduleType
- * @param {ActionParam.PrimitiveType<"timestamp">} submissionDate
- * @param {ActionParam.PrimitiveType<"double">} [totalOfferValueUsd]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitMasOffer extends ActionDefinition<submitMasOffer.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitMasOffer';
-    description: 'Submit a GSA Multiple Award Schedule offer with line items and pricing for review.';
-    displayName: 'Submit MAS Offer';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISO3166-USA-GSA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      MasOffer: {
+      Iso3166UsaGsaSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitMasOffer.ParamsDefinition;
-    rid: 'ri.action.submit-mas-offer';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-mas-offer';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: submitMasOffer.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'submitMasOffer';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'submit-mas-offer';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitMasOffer: submitMasOffer = {
-  apiName: 'submitMasOffer',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'submit-mas-offer',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
